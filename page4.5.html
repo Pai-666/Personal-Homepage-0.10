@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>资源管理</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #FFF8E1; /* 奶白色背景 */
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            padding: 30px;
+            min-height: 100vh;
+        }
+
+        /* 导航按钮容器 */
+       .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+
+        /* 自定义按钮样式 */
+       .nav-button {
+            background-color: #E8F5E8; /* 奶绿色 */
+            color: #FF6E40; /* 奶红色偏粉 */
+            border: none;
+            border-radius: 50px; /* 椭圆形 */
+            padding: 10px 20px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.06);
+        }
+
+       .nav-button:hover {
+            background-color: #C8E6C9;
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 12px rgba(0,0,0,0.08);
+        }
+
+        /* 页面标题 */
+       .page-title {
+            text-align: center;
+            color: #FF6E40;
+            font-size: 32px;
+            font-weight: bold;
+            margin: 20px 0 30px 0;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.05);
+        }
+
+        /* 内容容器 */
+       .content-container {
+            background-color: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.07);
+            margin-bottom: 30px;
+        }
+
+        /* 文本内容样式 */
+       .content-container h2 {
+            color: #FF6E40;
+            margin: 20px 0 15px 0;
+            font-size: 20px;
+        }
+
+       .content-container p {
+            line-height: 1.8;
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+       .content-container ul {
+            margin-left: 20px;
+            margin-bottom: 15px;
+            line-height: 1.8;
+        }
+
+        /* 代码块样式 */
+       .code-block {
+            background-color: #f8f8f8;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 15px 0;
+            overflow-x: auto;
+        }
+
+       .code-block pre {
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航按钮 -->
+    <div class="nav-buttons">
+        <button class="nav-button" onclick="window.location.href='page4.4.html'">← 上一页</button>
+		<button class="nav-button" onclick="window.location.href='page4.html'">返回</button>
+        <button class="nav-button" onclick="window.location.href='page4.6.html'">下一页 →</button>
+    </div>
+
+    <!-- 页面标题 -->
+    <h1 class="page-title">Minecraft</h1>
+
+    <!-- 内容容器 -->
+    <div class="content-container">
+        <h2>资源管理</h2>
+        
+        <p>在 Minecraft 中，高效的资源管理是生存和发展的基础。合理收集、存储和利用资源，可以让你的游戏体验更加流畅和愉悦。</p >
+        
+        <h3>资源分类与获取</h3>
+        <div class="code-block">
+            <pre># 基础资源
+- 木头：砍伐树木获得，最基础资源
+  - 橡树、云杉、桦树、丛林树等
+  - 可制作木板、木棍等基础材料
+
+- 石头：挖掘石头获得
+  - 圆石可制作熔炉、石质工具
+  - 可烧制为平滑石头
+
+- 矿物：地下挖掘获得
+  - 煤矿石：制作火把、燃料
+  - 铁矿石：制作铁工具和盔甲
+  - 金矿石：制作金工具、盔甲和附魔
+  - 钻石矿石：制作高级工具和盔甲
+  - 红石矿石：制作红石电路
+  - 青金石矿石：用于附魔
+
+- 食物：多种获取方式
+  - 动物：杀猪、牛、鸡获得生肉
+  - 农作物：种植小麦、胡萝卜、土豆
+  - 水果：苹果、西瓜、南瓜
+  - 鱼类：钓鱼获得</pre>
+        </div>
+
+        <h3>存储系统搭建</h3>
+        <ul>
+            <li><strong>基础存储</strong>：
+                <ul>
+                    <li>箱子：单个可存27个物品，可相邻放置扩大容量</li>
+                    <li>陷阱箱：打开时有红石信号输出，可防盗</li>
+                    <li>木桶：容量与箱子相同，但不占用村民工作方块</li>
+                </ul>
+            </li>
+            <li><strong>自动化存储</strong>：
+                <ul>
+                    <li>漏斗：可自动传输物品，可连接箱子</li>
+                    <li>漏斗矿车：可收集轨道上的物品</li>
+                    <li>投掷器/发射器：可自动放置或发射物品</li>
+                    <li>分类系统：使用漏斗和比较器制作物品分类器</li>
+                </ul>
+            </li>
+            <li><strong>存储室设计</strong>：
+                <ul>
+                    <li>按物品类型分类：建筑材料、工具、食物、战斗用品等</li>
+                    <li>使用标牌标注箱子内容</li>
+                    <li>多层存储室，使用梯子或楼梯上下</li>
+                    <li>中央收集点，物品自动分类到对应箱子</li>
+                </ul>
+            </li>
+        </ul>
+
+        <h3>高效农场设计</h3>
+        <div class="code-block">
+            <pre># 基础农作物农场
+1. 小麦/胡萝卜/土豆农场
+   - 9x9 区域最适合
+   - 使用水灌溉（水可湿润周围4格）
+   - 可手动种植和收获
+   - 高级：使用活塞自动收获
+
+2. 甘蔗农场
+   - 种植在水边
+   - 可制作自动收割机
+   - 使用观察者检测生长
+   - 活塞推动收获
+
+3. 南瓜/西瓜农场
+   - 需要足够空间生长
+   - 每个南瓜/西瓜需要相邻空格
+   - 可制作自动收获装置
+   - 漏斗收集掉落物品
+
+# 动物农场
+1. 鸡农场
+   - 可自动产蛋和鸡肉
+   - 使用漏斗收集鸡蛋
+   - 可制作鸡蛋煎锅自动烹饪
+
+2. 牛/羊/猪农场
+   - 可手动喂养繁殖
+   - 可制作自动屠宰场
+   - 使用水和漏斗收集掉落物
+   - 红石电路控制屠宰时机</pre>
+        </div>
+
+        <h3>资源再生与可持续发展</h3>
+        <div class="code-block">
+            <pre># 可再生资源
+- 树木：种植树苗可再生
+- 农作物：保存种子可再生
+- 动物：喂养繁殖可再生
+- 羊毛：剪切羊可再生
+- 蜂蜜：蜜蜂采蜜可再生
+- 岩浆：使用桶收集，部分地方可再生
+
+# 可持续发展技巧
+1. 循环利用
+   - 制作堆肥桶回收植物
+   
+   <p>在 Minecraft 中，有效的资源管理是生存和发展的基础。合理地收集、储存和利用资源，可以让你的游戏体验更加流畅和高效。</p >
+   
+   <h3>1. 高效存储系统</h3>
+   
+   <h4>自动分类储物间</h4>
+   <div class="crafting-steps">
+       <div class="step">
+           <div class="step-number">1</div>
+           <div class="step-content">
+               <strong>收集材料</strong>
+               <p>收集大量箱子（木板制作）、漏斗（5铁锭+1箱子）、投掷器（7圆石+1红石粉+1木棍）</p >
+           </div>
+       </div>
+       <div class="step">
+           <div class="step-number">2</div>
+           <div class="step-content">
+               <strong>规划布局</strong>
+               <p>设计储物间尺寸，建议至少6x6，高度3-4格</p >
+           </div>
+       </div>
+       <div class="step">
+           <div class="step-number"></div>
+           <div class="step-content"></div>

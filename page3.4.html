@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>灯光与相机</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #FFF8E1; /* 奶白色背景 */
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            padding: 30px;
+            min-height: 100vh;
+        }
+
+        /* 导航按钮容器 */
+       .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+
+        /* 自定义按钮样式 */
+       .nav-button {
+            background-color: #E8F5E8; /* 奶绿色 */
+            color: #FF6E40; /* 奶红色偏粉 */
+            border: none;
+            border-radius: 50px; /* 椭圆形 */
+            padding: 10px 20px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.06);
+        }
+
+       .nav-button:hover {
+            background-color: #C8E6C9;
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 12px rgba(0,0,0,0.08);
+        }
+
+        /* 页面标题 */
+       .page-title {
+            text-align: center;
+            color: #FF6E40;
+            font-size: 32px;
+            font-weight: bold;
+            margin: 20px 0 30px 0;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.05);
+        }
+
+        /* 内容容器 */
+       .content-container {
+            background-color: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.07);
+            margin-bottom: 30px;
+        }
+
+        /* 文本内容样式 */
+       .content-container h2 {
+            color: #FF6E40;
+            margin: 20px 0 15px 0;
+            font-size: 20px;
+        }
+
+       .content-container p {
+            line-height: 1.8;
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+       .content-container ul {
+            margin-left: 20px;
+            margin-bottom: 15px;
+            line-height: 1.8;
+        }
+
+        /* 代码块样式 */
+       .code-block {
+            background-color: #f8f8f8;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 15px 0;
+            overflow-x: auto;
+        }
+
+       .code-block pre {
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航按钮 -->
+    <div class="nav-buttons">
+        <button class="nav-button" onclick="window.location.href='page3.3.html'">← 上一页</button>
+		<button class="nav-button" onclick="window.location.href='page3.html'">返回</button>
+        <button class="nav-button" onclick="window.location.href='page3.5.html'">下一页 →</button>
+    </div>
+
+    <!-- 页面标题 -->
+    <h1 class="page-title">Blender</h1>
+
+    <!-- 内容容器 -->
+    <div class="content-container">
+        <h2>灯光与相机</h2>
+        
+        <p>灯光和相机是 3D 场景中不可或缺的元素，它们直接影响最终渲染效果的质量和氛围。合理设置灯光和相机可以极大提升作品的视觉表现力。</p >
+        
+        <h3>Blender 灯光类型</h3>
+        <div class="code-block">
+            <pre># 添加灯光
+Shift + A > Light > 选择灯光类型
+
+# 常用灯光类型
+- Point Light (点光源)：从一个点向四周发射光线
+- Sun Light (太阳光)：平行光，适合模拟太阳光
+- Spot Light (聚光灯)：有方向性的锥形光束
+- Area Light (面光源)：从一个平面发射光线，产生柔和阴影
+- Environment Texture (环境纹理)：使用 HDRI 图片提供全局光照
+
+# 灯光基本参数
+- Strength：强度
+- Color：颜色
+- Size/Radius：大小/半径（影响阴影柔和度）
+- Falloff：衰减</pre>
+        </div>
+
+        <h3>三点照明法</h3>
+        <ul>
+            <li><strong>主光 (Key Light)</strong>：主要的光源，决定画面的整体亮度和阴影方向</li>
+            <li><strong>补光 (Fill Light)</strong>：填充主光产生的阴影，使阴影区域更柔和</li>
+            <li><strong>轮廓光 (Rim Light)</strong>：从侧面或背面照射，勾勒物体轮廓，增强立体感</li>
+        </ul>
+
+        <h3>相机设置</h3>
+        <div class="code-block">
+            <pre># 添加相机
+Shift + A > Camera
+
+# 常用相机参数
+- Focal Length (焦距)：控制视角广度，数值越小视角越广
+- Sensor Size (传感器尺寸)：影响透视效果
+- Depth of Field (景深)：控制焦点范围，产生虚实效果
+- Clip Start/End (裁剪范围)：控制相机能看到的远近范围
+
+# 常用相机操作
+- 0 键：切换到相机视角
+- Ctrl + 0：将当前视图设为相机视图
+- Shift + 0：在相机和物体间对齐</pre>
+        </div>
+
+        <h3>景深效果</h3>
+        <div class="code-block">
+            <pre># 设置景深
+1. 选中相机，在属性面板找到"Object Data Properties"
+2. 勾选"Depth of Field"选项
+3. 设置"Focal Length"（焦距）
+4. 设置"Aperture"（光圈）值，数值越小景深越浅
+5. 在 3D 视图中选择一个物体作为焦点目标
+6. 点击"Set Focus Distance"按钮设置焦点距离</pre>
+        </div>
+
+        <h3>常用布光方案</h3>
+        <div class="code-block">
+            <pre># 室内场景布光
+1. 主光：使用 Area Light，从窗户方向照射
+2. 补光：使用 Point Light，强度较低，填充阴影
+3. 环境光：添加 Environment Texture，提供全局光照
+
+# 产品展示布光
+1. 主光：Area Light，从正面稍偏角度照射
+2. 补光：Area Light，从另一侧照射，强度为主光的 1/3
+3. 轮廓光：Point Light，从后方照射，勾勒轮廓</pre>
+        </div>
+    </div>
+
+</body>
+</html>

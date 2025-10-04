@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>动画基础</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #FFF8E1; /* 奶白色背景 */
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            padding: 30px;
+            min-height: 100vh;
+        }
+
+        /* 导航按钮容器 */
+       .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+
+        /* 自定义按钮样式 */
+       .nav-button {
+            background-color: #E8F5E8; /* 奶绿色 */
+            color: #FF6E40; /* 奶红色偏粉 */
+            border: none;
+            border-radius: 50px; /* 椭圆形 */
+            padding: 10px 20px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.06);
+        }
+
+       .nav-button:hover {
+            background-color: #C8E6C9;
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 12px rgba(0,0,0,0.08);
+        }
+
+        /* 页面标题 */
+       .page-title {
+            text-align: center;
+            color: #FF6E40;
+            font-size: 32px;
+            font-weight: bold;
+            margin: 20px 0 30px 0;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.05);
+        }
+
+        /* 内容容器 */
+       .content-container {
+            background-color: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.07);
+            margin-bottom: 30px;
+        }
+
+        /* 文本内容样式 */
+       .content-container h2 {
+            color: #FF6E40;
+            margin: 20px 0 15px 0;
+            font-size: 20px;
+        }
+
+       .content-container p {
+            line-height: 1.8;
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+       .content-container ul {
+            margin-left: 20px;
+            margin-bottom: 15px;
+            line-height: 1.8;
+        }
+
+        /* 代码块样式 */
+       .code-block {
+            background-color: #f8f8f8;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 15px 0;
+            overflow-x: auto;
+        }
+
+       .code-block pre {
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航按钮 -->
+    <div class="nav-buttons">
+        <button class="nav-button" onclick="window.location.href='page3.4.html'">← 上一页</button>
+		<button class="nav-button" onclick="window.location.href='page3.html'">返回</button>
+        <button class="nav-button" onclick="window.location.href='page3.6.html'">下一页 →</button>
+    </div>
+
+    <!-- 页面标题 -->
+    <h1 class="page-title">Blender</h1>
+
+    <!-- 内容容器 -->
+    <div class="content-container">
+        <h2>动画基础</h2>
+        
+        <p>Blender 提供了强大的动画功能，从简单的物体移动到复杂的角色动画都能实现。掌握关键帧动画是创建动画的基础。</p >
+        
+        <h3>关键帧动画基础</h3>
+        <div class="code-block">
+            <pre># 设置关键帧
+1. 将时间轴移动到起始帧（通常是第 1 帧）
+2. 调整物体到初始状态
+3. 按下 I 键，选择要记录的属性（Location, Rotation, Scale 等）
+4. 将时间轴移动到结束帧
+5. 调整物体到目标状态
+6. 再次按下 I 键，记录结束关键帧
+
+# 常用关键帧快捷键
+I：插入关键帧
+Shift + I：插入特定属性关键帧
+Alt + I：删除选中物体的关键帧
+Space：播放/暂停动画
+Shift + Space：向前播放一帧
+Ctrl + Space：向后播放一帧</pre>
+        </div>
+
+        <h3>时间轴与动画设置</h3>
+        <ul>
+            <li><strong>帧率 (Frame Rate)</strong>：通常设置为 24 或 30 FPS</li>
+            <li><strong>动画长度</strong>：在"输出属性"中设置"帧范围"</li>
+            <li><strong>播放速度</strong>：在时间轴中调整播放速度</li>
+            <li><strong>关键帧编辑</strong>：在"图形编辑器"中可以精细调整动画曲线</li>
+        </ul>
+
+        <h3>动画曲线调整</h3>
+        <div class="code-block">
+            <pre># 打开图形编辑器
+1. 在顶部菜单栏选择"编辑器类型" > "图形编辑器"
+2. 选中带有关键帧的物体
+3. 可以看到物体的动画曲线
+
+# 调整动画曲线
+- 选择关键帧点，拖拽调整位置
+- 右键点击关键帧点，选择插值类型：
+  - Constant：恒定值
+  - Linear：线性插值
+  - Bezier：贝塞尔曲线（平滑过渡）
+  - Step：阶梯式变化
+
+# 常用曲线调整工具
+- 自动关键帧：在时间轴中开启"自动关键帧"模式
+- 关键帧复制：Shift + D 复制关键帧
+- 关键帧移动：G 移动关键帧</pre>
+        </div>
+
+        <h3>路径动画</h3>
+        <div class="code-block">
+            <pre># 创建路径动画
+1. 添加一条曲线作为路径 (Shift + A > Curve > Path)
+2. 选中要动画的物体
+3. 在"物体约束"中添加"跟随路径"约束
+4. 选择创建的路径作为目标
+5. 调整"跟随路径"约束的参数
+6. 可以通过"沿路径"属性的关键帧来控制物体沿路径移动
+
+# 路径动画参数
+- Forward Axis：物体的前进方向
+- Up Axis：物体的向上方向
+- Offset：沿路径的偏移量
+- Follow Curve：是否跟随路径弯曲</pre>
+        </div>
+
+        <h3>简单动画示例</h3>
+        <div class="code-block">
+            <pre># 创建弹跳小球动画
+1. 添加一个球体和一个平面
+2. 在第 1 帧，将球放在平面上方，记录 Location 关键帧
+3. 在第 30 帧，将球移动到平面上，记录 Location 关键帧
+4. 在第 60 帧，将球弹起，记录 Location 关键帧
+5. 打开图形编辑器，调整 Y 轴方向的动画曲线为抛物线形状
+6. 可以添加 Scale 关键帧，让球在落地时稍微压扁</pre>
+        </div>
+    </div>
+
+</body>
+</html>

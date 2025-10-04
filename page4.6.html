@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minecraft 相关教学视频</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #FFF8E1; /* 奶白色背景 */
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            padding: 0;
+            min-height: 100vh;
+        }
+
+        /* 导航按钮容器 */
+       .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            padding: 30px;
+        }
+
+        /* 自定义按钮样式 */
+       .nav-button {
+            background-color: #E8F5E8;
+            color: #FF6E40;
+            border: none;
+            border-radius: 50px;
+            padding: 10px 20px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.06);
+        }
+
+       .nav-button:hover {
+            background-color: #C8E6C9;
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 12px rgba(0,0,0,0.08);
+        }
+
+        /* 页面标题 */
+       .page-title {
+            text-align: center;
+            color: #FF6E40;
+            font-size: 32px;
+            font-weight: bold;
+            margin: 0 0 30px 0;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.05);
+        }
+
+        /* 内容容器 - 全屏宽度，仅保留少量边距 */
+       .content-container {
+            background-color: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.07);
+            margin: 0 20px 30px;
+            text-align: center;
+        }
+
+        /* 视频容器 - 主视频 */
+       .video-container-main {
+            position: relative;
+            padding-bottom: 56.25%; /* 16:9 比例 */
+            height: 0;
+            overflow: hidden;
+            width: 100%;
+            background: #000;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            cursor: pointer; /* 点击指针 */
+        }
+
+        /* 视频容器 - 小视频 */
+       .video-container-small {
+            position: relative;
+            padding-bottom: 56.25%; /* 16:9 比例 */
+            height: 0;
+            overflow: hidden;
+            width: 100%;
+            background: #000;
+            border-radius: 10px;
+            cursor: pointer; /* 点击指针 */
+        }
+
+        /* 通用iframe样式 */
+       .video-container-main iframe,
+       .video-container-small iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        /* 小视频容器 */
+       .small-videos-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-top: 20px;
+        }
+
+        /* 视频标题 */
+       .video-title {
+            margin-top: 10px;
+            font-size: 16px;
+            font-weight: bold;
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航按钮 -->
+    <div class="nav-buttons">
+        <button class="nav-button" onclick="window.location.href='page4.5.html'">← 上一页</button>
+        <button class="nav-button" onclick="window.location.href='page4.html'">返回</button>
+        <button class="nav-button" onclick="window.location.href='#'">完</button>
+    </div>
+
+    <!-- 页面标题 -->
+    <h1 class="page-title">Minecraft 相关教学视频</h1>
+
+    <!-- 内容容器 -->
+    <div class="content-container">
+        <h2>精选教学视频</h2>
+        <p>在哔哩哔哩上面“籽岷”，“马桶C”，“鲤鱼ACE”，“小本”，等等这些第一批实况博主也制作了一些优质的 Minecraft 教学视频，涵盖从基础操作到高级技巧等等各种内容...</p >
+
+        <!-- 主要视频 - 点击跳转 -->
+        <div class="video-container-main" onclick="window.open('https://www.bilibili.com/video/BV15b411P7Ek', '_blank')">
+            <iframe src="https://www.bilibili.com/video/BV15b411P7Ek?spm_id_from=333.788.recommend_more_video.-1&vd_source=f371e286c28f1c140995644a1baad230"
+                    scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true"> 
+            </iframe>
+        </div>
+        <div class="video-title"></div>
+
+        <!-- 两个小视频 - 点击跳转 -->
+        <div class="small-videos-container">
+            <!-- 小视频1 -->
+            <div>
+                <div class="video-container-small" onclick="window.open('https://www.bilibili.com/video/BV1Vs411y7e2/?spm_id_from=333.337.search-card.all.click', '_blank')">
+                    <iframe src="https://www.bilibili.com/video/BV1Vs411y7e2/?spm_id_from=333.337.search-card.all.click"
+                            scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true"> 
+                    </iframe>
+                </div>
+                <div class="video-title">籽岷我的世界</div>
+            </div>
+
+            <!-- 小视频2 -->
+             <div>
+                 <div class="video-container-small" onclick="window.open('https://www.bilibili.com/video/BV12R4y1p7E5/?spm_id_from=333.337.search-card.all.click&vd_source=f371e286c28f1c140995644a1baad230', '_blank')">
+                     <iframe src="https://www.bilibili.com/video/BV12R4y1p7E5/?spm_id_from=333.337.search-card.all.click&vd_source=f371e286c28f1c140995644a1baad230"
+                             scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true"> 
+                     </iframe>
+                 </div>
+                 <div class="video-title">小本我的世界</div>
+             </div>
+         </div>
+     </div>
+ </body>
+ </html>

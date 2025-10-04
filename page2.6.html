@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>uni-app 开发实战</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #FFF8E1; /* 奶白色背景 */
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            padding: 30px;
+            min-height: 100vh;
+        }
+
+        /* 导航按钮容器 */
+       .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+
+        /* 自定义按钮样式 */
+       .nav-button {
+            background-color: #E8F5E8; /* 奶绿色 */
+            color: #FF6E40; /* 奶红色偏粉 */
+            border: none;
+            border-radius: 50px; /* 椭圆形 */
+            padding: 10px 20px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.06);
+        }
+
+       .nav-button:hover {
+            background-color: #C8E6C9;
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 12px rgba(0,0,0,0.08);
+        }
+
+        /* 页面标题 */
+       .page-title {
+            text-align: center;
+            color: #FF6E40;
+            font-size: 32px;
+            font-weight: bold;
+            margin: 20px 0 30px 0;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.05);
+        }
+
+        /* 内容容器 */
+       .content-container {
+            background-color: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.07);
+            margin-bottom: 30px;
+        }
+
+        /* 文本内容样式 */
+       .content-container h2 {
+            color: #FF6E40;
+            margin: 20px 0 15px 0;
+            font-size: 20px;
+        }
+
+       .content-container p {
+            line-height: 1.8;
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+       .content-container ul {
+            margin-left: 20px;
+            margin-bottom: 15px;
+            line-height: 1.8;
+        }
+
+        /* 代码块样式 */
+       .code-block {
+            background-color: #f8f8f8;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 15px 0;
+            overflow-x: auto;
+        }
+
+       .code-block pre {
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航按钮 -->
+    <div class="nav-buttons">
+        <button class="nav-button" onclick="window.location.href='page2.5.html'">← 上一页</button>
+		<button class="nav-button" onclick="window.location.href='page2.html'">返回</button>
+        <button class="nav-button" onclick="window.location.href='page2.7.html'">下一页 →</button>
+    </div>
+
+    <!-- 页面标题 -->
+    <h1 class="page-title">HBuilderX</h1>
+
+    <!-- 内容容器 -->
+    <div class="content-container">
+        <h2>uni-app 开发实战</h2>
+        
+        <p>uni-app 是一个使用 Vue.js 开发所有前端应用的框架，开发者编写一套代码，可发布到 iOS、Android、Web（响应式）、以及各种小程序（微信/支付宝/百度/头条/QQ/钉钉）等多个平台。</p >
+        
+        <h3>创建 uni-app 项目</h3>
+        <div class="code-block">
+            <pre># 创建步骤
+1. 在 HBuilderX 中点击 "文件" > "新建" > "项目"
+2. 选择 "uni-app" 项目模板
+3. 填写项目名称、包名等信息
+4. 选择 Vue 版本（Vue2 或 Vue3）
+5. 点击 "创建" 按钮
+
+# 项目结构
+├── pages            # 页面目录
+│   ├── index        # 首页
+│   │   ├── index.vue # 首页组件
+├── static           # 静态资源目录
+├── App.vue          # 应用入口组件
+├── main.js          # 入口文件
+├── manifest.json    # 应用配置文件
+├── pages.json       # 页面路由配置</pre>
+        </div>
+
+        <h3>页面开发基础</h3>
+        <div class="code-block">
+            <pre>&lt;template&gt;
+  &lt;view class="container"&gt;
+    &lt;text class="title"&gt;{{ title }}&lt;/text&gt;
+    &lt;button @click="changeTitle"&gt;点击修改标题&lt;/button&gt;
+  &lt;/view&gt;
+&lt;/template&gt;
+
+&lt;script&gt;
+export default {
+  data() {
+    return {
+      title: 'uni-app 实战'
+    };
+  },
+  methods: {
+    changeTitle() {
+      this.title = '标题已修改';
+    }
+  }
+};
+&lt;/script&gt;
+
+&lt;style scoped&gt;
+.container {
+  padding: 20px;
+}
+.title {
+  font-size: 20px;
+  color: #FF6E40;
+}
+&lt;/style&gt;</pre>
+        </div>
+
+        <h3>页面路由与跳转</h3>
+        <div class="code-block">
+            <pre>// 在 pages.json 中配置路由
+{
+  "pages": [
+    {
+      "path": "pages/index/index",
+      "style": {
+        "navigationBarTitleText": "首页"
+      }
+    },
+    {
+      "path": "pages/detail/detail",
+      "style": {
+        "navigationBarTitleText": "详情页"
+      }
+    }
+  ]
+}
+
+// 页面跳转方法
+uni.navigateTo({
+  url: '/pages/detail/detail?id=123'
+});
+
+// 接收参数
+onLoad(options) {
+  console.log(options.id); // 输出 123
+}</pre>
+        </div>
+
+        <h3>网络请求</h3>
+        <div class="code-block">
+            <pre>// 发起 GET 请求
+uni.request({
+  url: 'https://api.example.com/data',
+  method: 'GET',
+  data: {
+    page: 1,
+    limit: 10
+  },
+  success: (res) => {
+    console.log(res.data);
+  },
+  fail: (err) => {
+    console.error(err);
+  }
+});
+
+// 发起 POST 请求

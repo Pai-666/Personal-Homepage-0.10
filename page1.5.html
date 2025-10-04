@@ -1,0 +1,302 @@
+ <!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>数据分析与机器人学习</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #FFF8E1; /* 奶白色背景 */
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            padding: 30px;
+            min-height: 100vh;
+        }
+
+        /* 导航按钮容器 */
+       .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+
+        /* 自定义按钮样式 */
+       .nav-button {
+            background-color: #E8F5E8; /* 奶绿色 */
+            color: #FF6E40; /* 奶红色偏粉 */
+            border: none;
+            border-radius: 50px; /* 椭圆形 */
+            padding: 10px 20px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.06);
+        }
+
+       .nav-button:hover {
+            background-color: #C8E6C9;
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 12px rgba(0,0,0,0.08);
+        }
+
+        /* 页面标题 */
+       .page-title {
+            text-align: center;
+            color: #FF6E40;
+            font-size: 32px;
+            font-weight: bold;
+            margin: 20px 0 30px 0;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.05);
+        }
+
+        /* 内容容器 */
+       .content-container {
+            background-color: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.07);
+            margin-bottom: 30px;
+        }
+
+        /* 文本内容样式 */
+       .content-container h2 {
+            color: #FF6E40;
+            margin: 20px 0 15px 0;
+            font-size: 20px;
+        }
+
+       .content-container p {
+            line-height: 1.8;
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+       .content-container ul {
+            margin-left: 20px;
+            margin-bottom: 15px;
+            line-height: 1.8;
+        }
+
+        /* 代码块样式 */
+       .code-block {
+            background-color: #f8f8f8;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 15px 0;
+            overflow-x: auto;
+        }
+
+       .code-block pre {
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航按钮 -->
+    <div class="nav-buttons">
+        <button class="nav-button" onclick="window.location.href='page1.4.html'">← 上一页</button>
+		<button class="nav-button" onclick="window.location.href='page1.html'">返回</button>
+        <button class="nav-button" onclick="window.location.href='page1.6.html'">下一页 →</button>
+    </div>
+
+    <!-- 页面标题 -->
+    <h1 class="page-title">数据分析与机器人学习</h1>
+
+    <!-- 内容容器 -->
+    <div class="content-container">
+        <h2>数据分析 Pandas</h2>
+        
+        <p>Pandas 是 Python 中用于数据分析和数据处理的强大库，提供了高效的 DataFrame 数据结构和丰富的数据操作功能。</p >
+        
+        <h3>安装 Pandas</h3>
+        <div class="code-block">
+            <pre>pip install pandas
+pip install matplotlib  # 用于数据可视化</pre>
+        </div>
+
+        <h3>创建 DataFrame</h3>
+        <p>DataFrame 是 Pandas 中最常用的数据结构，类似于表格：</p >
+        
+        <div class="code-block">
+            <pre>import pandas as pd
+
+# 从字典创建DataFrame
+data = {
+    'Name': ['Alice', 'Bob', 'Charlie', 'David'],
+    'Age': [25, 30, 35, 40],
+    'City': ['New York', 'London', 'Paris', 'Tokyo']
+}
+
+df = pd.DataFrame(data)
+print(df)</pre>
+        </div>
+
+        <h3>数据读取与保存</h3>
+        <p>Pandas 支持多种数据格式的读写：</p >
+        
+        <div class="code-block">
+            <pre># 读取CSV文件
+df_csv = pd.read_csv('data.csv')
+
+# 读取Excel文件
+df_excel = pd.read_excel('data.xlsx', sheet_name='Sheet1')
+
+# 保存为CSV
+df.to_csv('output.csv', index=False)
+
+# 保存为Excel
+df.to_excel('output.xlsx', index=False, sheet_name='Data')</pre>
+        </div>
+
+        <h3>数据查看与选择</h3>
+        <div class="code-block">
+            <pre># 查看前几行
+print(df.head())
+
+# 查看后几行
+print(df.tail())
+
+# 查看基本信息
+print(df.info())
+
+# 查看统计摘要
+print(df.describe())
+
+# 选择列
+print(df['Name'])
+print(df[['Name', 'Age']])
+
+# 条件筛选
+adults = df[df['Age'] >= 30]
+print(adults)</pre>
+        </div>
+
+        <h3>数据清洗</h3>
+        <div class="code-block">
+            <pre># 检查缺失值
+print(df.isnull().sum())
+
+# 删除缺失值
+df_clean = df.dropna()
+
+# 填充缺失值
+df_filled = df.fillna({'Age': df['Age'].mean()})
+
+# 去除重复值
+df_unique = df.drop_duplicates()
+
+# 数据类型转换
+df['Age'] = df['Age'].astype(float)</pre>
+        </div>
+
+        <h3>数据分组与聚合</h3>
+        <div class="code-block">
+            <pre># 按城市分组并计算平均年龄
+city_group = df.groupby('City')
+print(city_group['Age'].mean())
+
+# 多函数聚合
+agg_result = df.groupby('City').agg({
+    'Age': ['mean', 'min', 'max'],
+    'Name': 'count'
+})
+print(agg_result)</pre>
+        </div>
+
+        <h3>数据可视化</h3>
+        <div class="code-block">
+            <pre>import matplotlib.pyplot as 
+			
+ <div class="content-container">
+        <h2>机器学习入门</h2>
+        
+        <p>机器学习是人工智能的一个分支，它使计算机能够从数据中学习并改进，而无需显式编程。Scikit-learn 是 Python 中最流行的机器学习库。</p >
+        
+        <h3>安装必要的库</h3>
+        <div class="code-block">
+            <pre>pip install scikit-learn
+pip install numpy
+pip install matplotlib
+pip install pandas</pre>
+        </div>
+
+        <h3>基本概念</h3>
+        <ul>
+            <li><strong>特征 (Features)</strong>: 输入变量，用于预测的属性</li>
+            <li><strong>目标 (Target)</strong>: 输出变量，需要预测的结果</li>
+            <li><strong>监督学习</strong>: 从标记的训练数据中学习（如分类、回归）</li>
+            <li><strong>无监督学习</strong>: 从未标记的数据中发现模式（如聚类）</li>
+            <li><strong>训练集/测试集</strong>: 将数据分为训练和评估两部分</li>
+        </ul>
+
+        <h3>简单线性回归</h3>
+        <p>预测一个连续值输出：</p >
+        
+        <div class="code-block">
+            <pre>import numpy as np
+from sklearn.linear_model import LinearRegression
+import matplotlib.pyplot as plt
+
+# 样本数据
+X = np.array([[1], [2], [3], [4], [5]])  # 特征
+y = np.array([2, 3, 4, 5, 6])            # 目标
+
+# 创建模型并训练
+model = LinearRegression()
+model.fit(X, y)
+
+# 预测
+X_new = np.array([[6]])
+y_pred = model.predict(X_new)
+print(f"预测结果: {y_pred[0]}")
+
+# 可视化
+plt.scatter(X, y, color='blue')
+plt.plot(X, model.predict(X), color='red')
+plt.title('线性回归示例')
+plt.xlabel('X')
+plt.ylabel('y')
+plt.show()</pre>
+        </div>
+
+        <h3>鸢尾花分类 (逻辑回归)</h3>
+        <p>预测离散类别：</p >
+        
+        <div class="code-block">
+            <pre>from sklearn.datasets import load_iris
+from sklearn.linear_model import LogisticRegression
+from sklearn.model_selection import train_test_split
+from sklearn.metrics import accuracy_score
+
+# 加载数据集
+iris = load_iris()
+X = iris.data  # 特征
+y = iris.target  # 目标
+
+# 划分训练集和测试集
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=42)
+
+# 创建模型并训练
+model = LogisticRegression(max_iter=200)
+model.fit(X_train, y_train)
+
+# 预测
+y_pred = model.predict(X_test)
+
+# 评估准确率
+accuracy = accuracy_score(y_test, y_pred)
+print(f"准确率: {accuracy:.2f}")</pre>
+        </div>
+
+        <h3>决策树分类器</h3>
+        <div class="code-block">
+      			

@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>材质与纹理</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #FFF8E1; /* 奶白色背景 */
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            padding: 30px;
+            min-height: 100vh;
+        }
+
+        /* 导航按钮容器 */
+       .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+
+        /* 自定义按钮样式 */
+       .nav-button {
+            background-color: #E8F5E8; /* 奶绿色 */
+            color: #FF6E40; /* 奶红色偏粉 */
+            border: none;
+            border-radius: 50px; /* 椭圆形 */
+            padding: 10px 20px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.06);
+        }
+
+       .nav-button:hover {
+            background-color: #C8E6C9;
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 12px rgba(0,0,0,0.08);
+        }
+
+        /* 页面标题 */
+       .page-title {
+            text-align: center;
+            color: #FF6E40;
+            font-size: 32px;
+            font-weight: bold;
+            margin: 20px 0 30px 0;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.05);
+        }
+
+        /* 内容容器 */
+       .content-container {
+            background-color: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.07);
+            margin-bottom: 30px;
+        }
+
+        /* 文本内容样式 */
+       .content-container h2 {
+            color: #FF6E40;
+            margin: 20px 0 15px 0;
+            font-size: 20px;
+        }
+
+       .content-container p {
+            line-height: 1.8;
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+       .content-container ul {
+            margin-left: 20px;
+            margin-bottom: 15px;
+            line-height: 1.8;
+        }
+
+        /* 代码块样式 */
+       .code-block {
+            background-color: #f8f8f8;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 15px 0;
+            overflow-x: auto;
+        }
+
+       .code-block pre {
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航按钮 -->
+    <div class="nav-buttons">
+        <button class="nav-button" onclick="window.location.href='page3.2.html'">← 上一页</button>
+		<button class="nav-button" onclick="window.location.href='page3.html'">返回</button>
+        <button class="nav-button" onclick="window.location.href='page3.4.html'">下一页 →</button>
+    </div>
+
+    <!-- 页面标题 -->
+    <h1 class="page-title">Blender</h1>
+
+    <!-- 内容容器 -->
+    <div class="content-container">
+        <h2>材质与纹理</h2>
+        
+        <p>材质和纹理是赋予 3D 模型真实感的关键。Blender 的节点系统提供了强大而灵活的材质编辑能力，让你可以创建各种逼真的表面效果。</p >
+        
+        <h3>材质基础</h3>
+        <div class="code-block">
+            <pre># 创建新材质
+1. 在右侧属性面板找到"Material Properties"
+2. 点击"New"按钮创建新材质
+3. 给材质命名（如"金属"、"塑料"等）
+4. 调整基础颜色、粗糙度、金属度等参数
+
+# 材质类型
+- Principled BSDF：Blender 2.8+ 主推的物理精确材质
+- Diffuse BSDF：漫反射材质（基础）
+- Glossy BSDF：光泽材质
+- Glass BSDF：玻璃材质
+- Emission：发光材质</pre>
+        </div>
+
+        <h3>节点编辑器基础</h3>
+        <ul>
+            <li><strong>打开节点编辑器</strong>：在顶部菜单栏选择"编辑器类型" > "节点编辑器"</li>
+            <li><strong>开启使用节点</strong>：在节点编辑器中勾选"使用节点"</li>
+            <li><strong>添加节点</strong>：Shift + A，然后选择需要的节点类型</li>
+            <li><strong>连接节点</strong>：拖拽节点上的小圆点进行连接</li>
+            <li><strong>常用快捷键</strong>：
+                <ul>
+                    <li>Tab：编辑选中节点的参数</li>
+                    <li>X：删除选中节点</li>
+                    <li>Ctrl + Shift + B：框选连接节点</li>
+                </ul>
+            </li>
+        </ul>
+
+        <h3>纹理贴图应用</h3>
+        <div class="code-block">
+            <pre># 添加纹理贴图
+1. 在节点编辑器中添加"Image Texture"节点 (Shift + A > Texture > Image Texture)
+2. 点击"Open"按钮导入纹理图片
+3. 将"Image Texture"节点的"Color"输出连接到材质节点的对应输入
+   - 连接到"Base Color"：控制表面颜色
+   - 连接到"Roughness"：控制表面粗糙程度
+   - 连接到"Normal"：添加表面细节和凹凸感
+
+# 常用纹理类型
+- 颜色贴图 (Base Color)
+- 粗糙度贴图 (Roughness)
+- 法线贴图 (Normal Map)
+- 置换贴图 (Displacement)
+- 金属度贴图 (Metallic)</pre>
+        </div>
+
+        <h3>UV 展开基础</h3>
+        <div class="code-block">
+            <pre># UV 展开步骤
+1. 选中模型，进入编辑模式
+2. 选择要展开的面（通常是全部面）
+3. 按 U 键，选择展开方式：
+   - Smart UV Project：智能 UV 投射（适合复杂模型）
+   - Unwrap：手动展开（适合简单模型）
+   - Cylinder Projection：圆柱投射
+   - Sphere Projection：球形投射
+4. 在 UV 编辑器中调整 UV 岛的位置和大小</pre>
+        </div>
+
+        <h3>常用材质示例</h3>
+        <div class="code-block">
+            <pre># 创建简单金属材质
+1. 添加 Principled BSDF 材质
+2. Base Color：设置为金属颜色（如银色、金色）
+3. Metallic：设置为 1.0
+4. Roughness：设置为 0.1（较光滑）
+5. 添加环境纹理 (Environment Texture) 连接到 Background 节点增加反射
+
+# 创建玻璃材质
+1. 添加 Principled BSDF 材质
+2. Base Color：设置为白色或淡蓝色
+3. Metallic：设置为 0.0
+4. 

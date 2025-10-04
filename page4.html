@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我的学习成果 - Minecraft</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #FFF8E1; /* 奶白色背景 */
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            padding: 30px;
+            min-height: 100vh;
+        }
+
+        /* 自定义返回按钮 */
+       .back-button {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            background-color: #E8F5E8; /* 奶绿色 */
+            color: #FF6E40; /* 奶红色偏粉 */
+            border: none;
+            border-radius: 50px; /* 椭圆形 */
+            padding: 12px 25px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.06);
+        }
+
+       .back-button:hover {
+            background-color: #C8E6C9;
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 12px rgba(0,0,0,0.08);
+        }
+
+        /* 页面标题 */
+       .page-title {
+            text-align: center;
+            color: #FF6E40;
+            font-size: 32px;
+            font-weight: bold;
+            margin: 30px 0 40px 0;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.05);
+        }
+
+        /* 成果展示容器 */
+       .achievements-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding-bottom: 100px;
+        }
+
+        /* 成果框架 */
+       .achievement-frame {
+            background-color: #E8F5E8;
+            border-radius: 30px;
+            padding: 25px 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.06);
+            border: 6px solid #F5F5F5;
+            min-height: 280px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+       .achievement-frame:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 12px rgba(0,0,0,0.08);
+            border-color: #E0E0E0;
+            background-color: #C8E6C9;
+        }
+
+       .achievement-title {
+            font-size: 18px;
+            font-weight: bold;
+            color: #FF6E40;
+            margin: 15px 0 0 0;
+            transition: all 0.4s ease;
+            padding: 0 5px;
+        }
+
+       .achievement-frame:hover.achievement-title {
+            color: white;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.2);
+        }
+
+        /* 缩略图容器 */
+       .thumbnail-container {
+            width: 100%;
+            height: 160px;
+            background-color: #FFFFFF;
+            border-radius: 15px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            box-shadow: inset 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+       .thumbnail-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+       .achievement-frame:hover.thumbnail-container img {
+            transform: scale(1.08);
+        }
+    </style>
+</head>
+<body>
+    <!-- 自定义返回按钮（可正常返回） -->
+    <button class="back-button" onclick="window.location.href='index.html'">
+        << 返回主页
+    </button>
+
+    <!-- 页面标题 -->
+    <h1 class="page-title">Minecraft 我的世界</h1>
+
+    <!-- 成果展示容器 -->
+    <div class="achievements-container">
+        <!-- 成果1 -->
+        <div class="achievement-frame" onclick="window.location.href='page4.1.html'">
+            <div class="thumbnail-container">
+                < img src="https://picsum.photos/id/30/400/300" alt="生存模式基础">
+            </div>
+            <h3 class="achievement-title">生存模式基础</h3>
+        </div>
+
+        <!-- 成果2 -->
+        <div class="achievement-frame" onclick="window.location.href='page4.2.html'">
+            <div class="thumbnail-container">
+                < img src="https://picsum.photos/id/31/400/300" alt="建筑技巧">
+            </div>
+            <h3 class="achievement-title">建筑技巧</h3>
+        </div>
+
+        <!-- 成果3 -->
+        <div class="achievement-frame" onclick="window.location.href='page4.3.html'">
+            <div class="thumbnail-container">
+                < img src="https://picsum.photos/id/32/400/300" alt="红石电路">
+            </div>
+            <h3 class="achievement-title">红石电路</h3>
+        </div>
+
+        <!-- 成果4 -->
+        <div class="achievement-frame" onclick="window.location.href='page4.4.html'">
+            <div class="thumbnail-container">
+                < img src="https://picsum.photos/id/32/400/300" alt="探险与战斗">
+            </div>
+            <h3 class="achievement-title">探险与战斗</h3>
+        </div>
+		
+		<!-- 成果5 -->
+		<div class="achievement-frame" onclick="window.location.href='page4.5.html'">
+		    <div class="thumbnail-container">
+		        < img src="https://picsum.photos/id/32/400/300" alt="资源管理">
+		    </div>
+		    <h3 class="achievement-title">资源管理</h3>
+		</div>
+		
+		<!-- 成果6 -->
+		<div class="achievement-frame" onclick="window.location.href='page4.6.html'">
+		    <div class="thumbnail-container">
+		        < img src="https://picsum.photos/id/32/400/300" alt="Minecrsft 相关教学视频">
+		    </div>
+		    <h3 class="achievement-title">Minecrsft 相关教学视频</h3>
+		</div>

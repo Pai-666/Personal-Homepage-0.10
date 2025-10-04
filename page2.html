@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我的学习成果 - HBuilderX</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #FFF8E1; /* 奶白色背景 */
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            padding: 30px;
+            min-height: 100vh;
+        }
+
+        /* 自定义返回按钮 */
+       .back-button {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            background-color: #E8F5E8; /* 奶绿色 */
+            color: #FF6E40; /* 奶红色偏粉 */
+            border: none;
+            border-radius: 50px; /* 椭圆形 */
+            padding: 12px 25px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.06);
+        }
+
+       .back-button:hover {
+            background-color: #C8E6C9;
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 12px rgba(0,0,0,0.08);
+        }
+
+        /* 页面标题 */
+       .page-title {
+            text-align: center;
+            color: #FF6E40;
+            font-size: 32px;
+            font-weight: bold;
+            margin: 30px 0 40px 0;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.05);
+        }
+
+        /* 成果展示容器 */
+       .achievements-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding-bottom: 100px;
+        }
+
+        /* 成果框架 */
+       .achievement-frame {
+            background-color: #E8F5E8;
+            border-radius: 30px;
+            padding: 25px 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.06);
+            border: 6px solid #F5F5F5;
+            min-height: 280px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+       .achievement-frame:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 12px rgba(0,0,0,0.08);
+            border-color: #E0E0E0;
+            background-color: #C8E6C9;
+        }
+
+       .achievement-title {
+            font-size: 18px;
+            font-weight: bold;
+            color: #FF6E40;
+            margin: 15px 0 0 0;
+            transition: all 0.4s ease;
+            padding: 0 5px;
+        }
+
+       .achievement-frame:hover.achievement-title {
+            color: white;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.2);
+        }
+
+        /* 缩略图容器 */
+       .thumbnail-container {
+            width: 100%;
+            height: 160px;
+            background-color: #FFFFFF;
+            border-radius: 15px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            box-shadow: inset 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+       .thumbnail-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+       .achievement-frame:hover.thumbnail-container img {
+            transform: scale(1.08);
+        }
+    </style>
+</head>
+<body>
+    <!-- 自定义返回按钮 -->
+    <button class="back-button" onclick="window.location.href='index.html'">
+        << 返回主页
+    </button>
+
+    <!-- 页面标题 -->
+    <h1 class="page-title">HBuilderX</h1>
+
+    <!-- 成果展示容器 -->
+    <div class="achievements-container">
+        <!-- 成果1 -->
+        <div class="achievement-frame" onclick="window.location.href='page2.1.html'">
+            <div class="thumbnail-container">
+                < img src="https://picsum.photos/id/0/400/300" alt="HBuilderX 简介与安装">
+            </div>
+            <h3 class="achievement-title">HBuilderX 简介与安装</h3>
+        </div>
+
+        <!-- 成果2 -->
+        <div class="achievement-frame" onclick="window.location.href='page2.2.html'">
+            <div class="thumbnail-container">
+                < img src="https://picsum.photos/id/180/400/300" alt="界面布局与基础操作">
+            </div>
+            <h3 class="achievement-title">界面布局与基础操作</h3>
+        </div>
+
+        <!-- 成果3 -->
+        <div class="achievement-frame" onclick="window.location.href='page2.3.html'">
+            <div class="thumbnail-container">
+                < img src="https://picsum.photos/id/48/400/300" alt="高效编码技巧">
+            </div>
+            <h3 class="achievement-title">高效编码技巧</h3>
+        </div>
+
+        <!-- 成果4 -->
+        <div class="achievement-frame" onclick="window.location.href='page2.4.html'">
+            <div class="thumbnail-container">
+                < img src="https://picsum.photos/id/48/400/300" alt="项目管理与版本控制">
+            </div>
+            <h3 class="achievement-title">项目管理与版本控制</h3>
+        </div>
+		
+		<!-- 成果5 -->
+		<div class="achievement-frame" onclick="window.location.href='page2.5.html'">
+		    <div class="thumbnail-container">
+		        < img src="https://picsum.photos/id/48/400/300" alt="插件与扩展">
+		    </div>
+		    <h3 class="achievement-title">插件与扩展</h3>
+		</div>
+		
+		<!-- 成果6 -->
+		<div class="achievement-frame" onclick="window.location.href='page2.6.html'">
+		    <div class="thumbnail-container">
+		        < img src="https://picsum.photos/id/48/400/300" alt="uni-app开发实战">
+		    </div>
+		    <h3 class="achievement-title">uni-app开发实战</h3>
+		</div>
+		
+		<!-- 成果7 -->
+		<div class="achievement-frame" onclick="window.location.href='page2.7.html'">
+		    <div class="thumbnail-container">
+		        < img src="https://picsum.photos/id/48/400/300" alt="相关教学视频">
+		    </div>
+		    <h3 class="achievement-title">相关教学视频</h3>
+		</div>

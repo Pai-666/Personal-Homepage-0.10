@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>建筑技巧</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #FFF8E1; /* 奶白色背景 */
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            padding: 30px;
+            min-height: 100vh;
+        }
+
+        /* 导航按钮容器 */
+       .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+
+        /* 自定义按钮样式 */
+       .nav-button {
+            background-color: #E8F5E8; /* 奶绿色 */
+            color: #FF6E40; /* 奶红色偏粉 */
+            border: none;
+            border-radius: 50px; /* 椭圆形 */
+            padding: 10px 20px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.06);
+        }
+
+       .nav-button:hover {
+            background-color: #C8E6C9;
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 12px rgba(0,0,0,0.08);
+        }
+
+        /* 页面标题 */
+       .page-title {
+            text-align: center;
+            color: #FF6E40;
+            font-size: 32px;
+            font-weight: bold;
+            margin: 20px 0 30px 0;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.05);
+        }
+
+        /* 内容容器 */
+       .content-container {
+            background-color: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.07);
+            margin-bottom: 30px;
+        }
+
+        /* 文本内容样式 */
+       .content-container h2 {
+            color: #FF6E40;
+            margin: 20px 0 15px 0;
+            font-size: 20px;
+        }
+
+       .content-container p {
+            line-height: 1.8;
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+       .content-container ul {
+            margin-left: 20px;
+            margin-bottom: 15px;
+            line-height: 1.8;
+        }
+
+        /* 代码块样式 */
+       .code-block {
+            background-color: #f8f8f8;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 15px 0;
+            overflow-x: auto;
+        }
+
+       .code-block pre {
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航按钮 -->
+    <div class="nav-buttons">
+        <button class="nav-button" onclick="window.location.href='page4.1.html'">← 上一页</button>
+		<button class="nav-button" onclick="window.location.href='page4.html'">返回</button>
+        <button class="nav-button" onclick="window.location.href='page4.3.html'">下一页 →</button>
+    </div>
+
+    <!-- 页面标题 -->
+    <h1 class="page-title">Minecraft</h1>
+
+    <!-- 内容容器 -->
+    <div class="content-container">
+        <h2>建筑技巧</h2>
+        
+        <p>Minecraft 不仅仅是一个生存游戏，更是一个创造的平台。掌握一些基本的建筑技巧，可以让你的作品更加美观和实用。</p >
+        
+        <h3>建筑基础原则</h3>
+        <div class="code-block">
+            <pre># 比例与对称
+- 保持建筑各部分比例协调
+- 适当使用对称设计增加美感
+- 避免建筑过于方正或单调
+- 重要建筑可使用奇数尺寸（如 7x7, 9x9）
+
+# 层次与深度
+- 使用不同高度创造层次感
+- 添加阳台、屋檐等突出结构
+- 使用楼梯、台阶创造斜面
+- 在墙面添加凹陷或突出部分
+
+# 材质搭配
+- 选择 2-3 种主材质
+- 使用 1-2 种辅助材质点缀
+- 注意材质颜色搭配
+- 考虑材质获取难度
+- 常用搭配：木头+石头、石头+玻璃等</pre>
+        </div>
+
+        <h3>实用建筑技巧</h3>
+        <ul>
+            <li><strong>地基处理</strong>：
+                <ul>
+                    <li>使用较粗的材质作为地基（如圆石、砖块）</li>
+                    <li>地基宽度比墙体宽 1-2 格</li>
+                    <li>可使用楼梯或台阶美化地基边缘</li>
+                </ul>
+            </li>
+            <li><strong>屋顶设计</strong>：
+                <ul>
+                    <li>金字塔屋顶：最简单的屋顶设计</li>
+                    <li>斜坡屋顶：使用楼梯方块创造</li>
+                    <li>拱形屋顶：使用台阶和楼梯组合</li>
+                    <li>添加烟囱、天窗等细节</li>
+                </ul>
+            </li>
+            <li><strong>窗户设计</strong>：
+                <ul>
+                    <li>窗户比例建议 1:2 或 1:3</li>
+                    <li>使用栅栏、活板门增加细节</li>
+                    <li>添加窗台和窗帘（羊毛）</li>
+                    <li>不同楼层使用不同窗户样式</li>
+                </ul>
+            </li>
+        </ul>
+
+        <h3>常见建筑类型</h3>
+        <div class="code-block">
+            <pre># 生存初期建筑
+- 地穴：简单挖掘地下空间
+- 木屋：使用木头搭建的小型房屋
+- 洞穴改造：利用天然洞穴改造
+- 特点：建造快速，材料简单
+
+# 进阶建筑
+- 城堡：多层结构，带城墙和塔楼
+- 现代房屋：简洁线条，大量玻璃
+- 中世纪风格：木质结构，石砌墙体
+- 东方风格：曲线屋顶，对称设计
+
+# 功能性建筑
+- 自动农场：结合红石的高效农场
+- 附魔室：书架围绕附魔台
+- 酿造屋：多层酿造台和储物
+- 仓库：分类存储各类物品</pre>
+        </div>
+
+        <h3>装饰与细节</h3>
+        <div class="code-block">
+            <pre># 外部装饰
+- 花园：添加花卉、灌木、树木
+- 路径：使用不同方块铺设路径
+- 围栏：木头或铁栅栏
+- 灯柱：火把+栅栏或海晶灯
+- 喷泉：水+楼梯+活板门
+
+# 内部装饰
+- 家具：使用方块组合制作
+  - 床+台阶=床头柜
+  - 工作台+栅栏=桌子
+  - 楼梯=椅子
+  - 陷阱门=书架门
+- 照明：不同类型的灯具
+- 挂画：地图或画
+- 地毯：羊毛地毯
+- 书架：增加室内温馨感</pre>
+        </div>
+    </div>
+	<p>Minecraft 不仅仅是一个生存游戏，更是一个创造的平台。掌握一些基本的建筑技巧，可以让你的作品更加美观和实用。本页面将详细介绍建筑的基本方法和高级技巧。</p >
+	
+	<h3>1. 基础房屋建造</h3>
+	
+	<h4>5x5简易小屋</h4>
+	<div class="crafting-steps">
+	    <div class="step">
+	        <div class="step-number">1</div>
+	        <div class="step-content">
+	            <strong>地基准备</strong>
+	            <p>清理一块5x5的平坦区域，用石头或木板铺设地基</p >
+	        </div>
+	    </div>
+	    <div class="step">
+	        <div class="step-number">2</div>
+	        <div class="step-content">
+	            <strong>墙体建造</strong>
+	            <p>在地基周围建造3-4层高的墙体，预留门口和窗户位置</p >
+	        </div>
+	    </div>
+	    <div class="step">
+	        <div class="step-number"></div>
+	        <div class="step-content"></div>
+
+</body>
+</html>

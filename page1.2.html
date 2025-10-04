@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>数据结构与算法</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #FFF8E1; /* 奶白色背景 */
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            padding: 30px;
+            min-height: 100vh;
+        }
+
+        /* 导航按钮容器 */
+       .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+
+        /* 自定义按钮样式 */
+       .nav-button {
+            background-color: #E8F5E8; /* 奶绿色 */
+            color: #FF6E40; /* 奶红色偏粉 */
+            border: none;
+            border-radius: 50px; /* 椭圆形 */
+            padding: 10px 20px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.06);
+        }
+
+       .nav-button:hover {
+            background-color: #C8E6C9;
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 12px rgba(0,0,0,0.08);
+        }
+
+        /* 页面标题 */
+       .page-title {
+            text-align: center;
+            color: #FF6E40;
+            font-size: 32px;
+            font-weight: bold;
+            margin: 20px 0 30px 0;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.05);
+        }
+
+        /* 内容容器 */
+       .content-container {
+            background-color: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.07);
+            margin-bottom: 30px;
+        }
+
+        /* 文本内容样式 */
+       .content-container h2 {
+            color: #FF6E40;
+            margin: 20px 0 15px 0;
+            font-size: 20px;
+        }
+
+       .content-container p {
+            line-height: 1.8;
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+       .content-container ul {
+            margin-left: 20px;
+            margin-bottom: 15px;
+            line-height: 1.8;
+        }
+
+        /* 代码块样式 */
+       .code-block {
+            background-color: #f8f8f8;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 15px 0;
+            overflow-x: auto;
+        }
+
+       .code-block pre {
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航按钮 -->
+    <div class="nav-buttons">
+        <button class="nav-button" onclick="window.location.href='page1.1.html'">← 上一页</button>
+		<button class="nav-button" onclick="window.location.href='page1.html'">返回</button>
+        <button class="nav-button" onclick="window.location.href='page1.3.html'">下一页 →</button>
+    </div>
+
+    <!-- 页面标题 -->
+    <h1 class="page-title">数据结构与算法</h1>
+
+    <!-- 内容容器 -->
+    <div class="content-container">
+        <h2>数据结构与算法</h2>
+        
+        <p>数据结构是组织和存储数据的方式，算法是解决问题的步骤。它们共同构成了程序设计的基础。</p >
+        
+        <h3>常见数据结构</h3>
+        
+        <h4>列表 (List)</h4>
+        <p>有序可变的元素集合：</p >
+        
+        <div class="code-block">
+            <pre># 列表示例
+my_list = [1, 2, 3, 4, 5]
+my_list.append(6)        # 添加元素
+my_list.remove(3)        # 删除元素
+print(my_list)           # 输出 [1, 2, 4, 5, 6]</pre>
+        </div>
+
+        <h4>字典 (Dictionary)</h4>
+        <p>键值对的无序集合：</p >
+        
+        <div class="code-block">
+            <pre># 字典示例
+my_dict = {"name": "Python", "version": 3.9}
+print(my_dict["name"])   # 输出 Python
+my_dict["update"] = 2023 # 添加新键值对</pre>
+        </div>
+
+        <h4>集合 (Set)</h4>
+        <p>无序不重复的元素集合：</p >
+        
+        <div class="code-block">
+            <pre># 集合示例
+my_set = {1, 2, 3, 3, 4}
+print(my_set)            # 输出 {1, 2, 3, 4}
+my_set.add(5)            # 添加元素</pre>
+        </div>
+
+        <h3>常用算法</h3>
+        
+        <h4>排序算法 - 冒泡排序</h4>
+        <div class="code-block">
+            <pre>def bubble_sort(arr):
+    n = len(arr)
+    for i in range(n):
+        for j in range(0, n-i-1):
+            if arr[j] > arr[j+1]:
+                arr[j[j arr[j+1] = arr[j+1[j arr[j]
+    return arr
+
+result = bubble_sort([64, 34, 25, 12, 22, 11, 90])
+print(result)</pre>
+        </div>
+
+        <h4>查找算法 - 二分查找</h4>
+        <div class="code-block">
+            <pre>def binary_search(arr, l, r, x):
+    if r >= l:
+        mid = l + (r - l) // 2
+        if arr[mid] == x:
+            return mid
+        elif arr[mid] > x:
+            return binary_search(arr, l, mid-1, x)
+        else:
+            return binary_search(arr, mid+1, r, x)
+    else:
+        return -1
+
+arr = [2, 3, 4, 10, 40]
+x = 10
+result = binary_search(arr, 0, len(arr)-1, x)
+print("元素在索引", result)</pre>
+        </div>
+    </div>
+
+</body>
+</html>

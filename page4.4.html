@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>探险与战斗</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #FFF8E1; /* 奶白色背景 */
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            padding: 30px;
+            min-height: 100vh;
+        }
+
+        /* 导航按钮容器 */
+       .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+
+        /* 自定义按钮样式 */
+       .nav-button {
+            background-color: #E8F5E8; /* 奶绿色 */
+            color: #FF6E40; /* 奶红色偏粉 */
+            border: none;
+            border-radius: 50px; /* 椭圆形 */
+            padding: 10px 20px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.06);
+        }
+
+       .nav-button:hover {
+            background-color: #C8E6C9;
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 12px rgba(0,0,0,0.08);
+        }
+
+        /* 页面标题 */
+       .page-title {
+            text-align: center;
+            color: #FF6E40;
+            font-size: 32px;
+            font-weight: bold;
+            margin: 20px 0 30px 0;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.05);
+        }
+
+        /* 内容容器 */
+       .content-container {
+            background-color: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.07);
+            margin-bottom: 30px;
+        }
+
+        /* 文本内容样式 */
+       .content-container h2 {
+            color: #FF6E40;
+            margin: 20px 0 15px 0;
+            font-size: 20px;
+        }
+
+       .content-container p {
+            line-height: 1.8;
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+       .content-container ul {
+            margin-left: 20px;
+            margin-bottom: 15px;
+            line-height: 1.8;
+        }
+
+        /* 代码块样式 */
+       .code-block {
+            background-color: #f8f8f8;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 15px 0;
+            overflow-x: auto;
+        }
+
+       .code-block pre {
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航按钮 -->
+    <div class="nav-buttons">
+        <button class="nav-button" onclick="window.location.href='page4.3.html'">← 上一页</button>
+		<button class="nav-button" onclick="window.location.href='page4.html'">返回</button>
+        <button class="nav-button" onclick="window.location.href='page4.5.html'">下一页 →</button>
+    </div>
+
+    <!-- 页面标题 -->
+    <h1 class="page-title">Minecraft</h1>
+
+    <!-- 内容容器 -->
+    <div class="content-container">
+        <h2>探险与战斗</h2>
+        
+        <p>Minecraft 世界充满了各种危险和宝藏。勇敢地探索未知领域，同时学会保护自己免受怪物的袭击，是生存的关键技能。</p >
+        
+        <h3>生物群系探索</h3>
+        <div class="code-block">
+            <pre># 主要生物群系
+- 平原：开阔地带，适合建造基地
+- 森林：木材丰富，有多种树木
+- 沙漠：干旱，有金字塔和沙漠神殿
+- 雪山：寒冷，有雪屋和冰原
+- 海洋：广阔水域，有海底神殿和沉船
+-  jungle：茂密丛林，有丛林神庙和鹦鹉
+- 沼泽：潮湿，有女巫小屋和史莱姆
+-  Nether：下界，充满危险和独特资源
+-  End：末地，有末影龙和末地城
+
+# 探索准备
+1. 准备充足的食物和水
+2. 带上合适的武器和盔甲
+3. 准备火把或其他光源
+4. 携带工具（镐、斧、铲）
+5. 带上地图和指南针
+6. 准备床（可设置重生点）
+7. 携带桶（可装水或岩浆）
+8. 带上急救物品（金苹果、药水）</pre>
+        </div>
+
+        <h3>怪物与战斗技巧</h3>
+        <ul>
+            <li><strong>常见怪物</strong>：
+                <ul>
+                    <li>僵尸：夜晚出现，缓慢移动，简单攻击</li>
+                    <li>骷髅：远程弓箭攻击，保持近距离</li>
+                    <li>苦力怕（Creeper）：靠近玩家会爆炸，保持距离或使用弓</li>
+                    <li>蜘蛛：攀爬墙壁，黑暗中主动攻击</li>
+                    <li>末影人：瞬移，攻击高，不要直视</li>
+                    <li>史莱姆：跳跃攻击，分裂成小史莱姆</li>
+                </ul>
+            </li>
+            <li><strong>BOSS怪物</strong>：
+                <ul>
+                    <li>末影龙：末地BOSS，需要摧毁末地水晶才能伤害</li>
+                    <li>凋灵：由玩家召唤的BOSS，会飞行和爆炸</li>
+                    <li>远古守卫者：海底神殿BOSS，有激光攻击</li>
+                </ul>
+            </li>
+            <li><strong>战斗技巧</strong>：
+                <ul>
+                    <li>保持移动，避免被包围</li>
+                    <li>使用盾牌防御攻击</li>
+                    <li>攻击间隔把握，避免被反击</li>
+                    <li>利用地形优势（高处、狭窄通道）</li>
+                    <li>远程攻击优先解决威胁大的怪物</li>
+                </ul>
+            </li>
+        </ul>
+
+        <h3>武器与盔甲</h3>
+        <div class="code-block">
+            <pre># 武器类型
+- 剑：近战主要武器，攻击速度快
+  - 木剑：2伤害
+  - 石剑：3伤害
+  - 铁剑：4伤害
+  - 钻石剑：5伤害
+  -  Netherite剑：6伤害
+
+- 弓：远程武器，需要箭矢
+  - 普通弓：最大伤害9
+  - 力量附魔弓：伤害更高
+  - 火矢附魔：箭矢带火
+  - 无限附魔：不需要箭矢（除了第一支）
+
+- 其他武器
+  - 三叉戟：近战和远程两用
+  - 斧头：伤害高但攻击速度慢
+  - 雪球/鸡蛋：伤害低，可击退怪物
+
+# 盔甲等级
+- 皮革盔甲：最基础，防御力低
+- 铁盔甲：中等防御力
+- 金盔甲：防御力与铁相当，但耐久低
+- 钻石盔甲：高防御力
+-  Netherite盔甲：最高防御力，且不会被岩浆烧毁</pre>
+        </div>
+
+        <h3>遗迹探索</h3>
+        <div class="code-block">
+            <pre># 常见遗迹
+- 村庄：有村民和各种建筑
+  - 铁匠铺有宝箱
+  - 可与村
+  
+  <p>Minecraft 世界充满了各种危险和宝藏。勇敢地探索未知领域，同时学会保护自己免受怪物的袭击，是生存的关键技能。</p >
+  
+  <h3>1. 探险准备工作</h3>
+  
+  <h4>必备装备制作</h4>
+  <div class="crafting-steps">
+      <div class="step">
+          <div class="step-number">1</div>
+          <div class="step-content">
+              <strong>制作铁装备</strong>
+              <p>铁头盔：5个铁锭 | 铁胸甲：8个铁锭 | 铁 leggings：7个铁锭 | 铁靴子：4个铁锭</p >
+          </div>
+      </div>
+      <div class="step">
+          <div class="step-number">2</div>
+          <div class="step-content">
+              <strong>制作铁剑</strong>
+              <p>在工作台中，2个铁锭 + 1根木棍 = 1把铁剑</p >
+          </div>
+      </div>
+      <div class="step">
+          <div class="step-number"></div>
+          <div class="step-content"></div>

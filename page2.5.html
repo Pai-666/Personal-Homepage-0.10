@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>插件与扩展</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #FFF8E1; /* 奶白色背景 */
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            padding: 30px;
+            min-height: 100vh;
+        }
+
+        /* 导航按钮容器 */
+       .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+
+        /* 自定义按钮样式 */
+       .nav-button {
+            background-color: #E8F5E8; /* 奶绿色 */
+            color: #FF6E40; /* 奶红色偏粉 */
+            border: none;
+            border-radius: 50px; /* 椭圆形 */
+            padding: 10px 20px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.06);
+        }
+
+       .nav-button:hover {
+            background-color: #C8E6C9;
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 12px rgba(0,0,0,0.08);
+        }
+
+        /* 页面标题 */
+       .page-title {
+            text-align: center;
+            color: #FF6E40;
+            font-size: 32px;
+            font-weight: bold;
+            margin: 20px 0 30px 0;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.05);
+        }
+
+        /* 内容容器 */
+       .content-container {
+            background-color: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.07);
+            margin-bottom: 30px;
+        }
+
+        /* 文本内容样式 */
+       .content-container h2 {
+            color: #FF6E40;
+            margin: 20px 0 15px 0;
+            font-size: 20px;
+        }
+
+       .content-container p {
+            line-height: 1.8;
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+       .content-container ul {
+            margin-left: 20px;
+            margin-bottom: 15px;
+            line-height: 1.8;
+        }
+
+        /* 代码块样式 */
+       .code-block {
+            background-color: #f8f8f8;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 15px 0;
+            overflow-x: auto;
+        }
+
+       .code-block pre {
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航按钮 -->
+    <div class="nav-buttons">
+        <button class="nav-button" onclick="window.location.href='page2.4.html'">← 上一页</button>
+		<button class="nav-button" onclick="window.location.href='page2.html'">返回</button>
+        <button class="nav-button" onclick="window.location.href='page2.6.html'">下一页 →</button>
+    </div>
+
+    <!-- 页面标题 -->
+    <h1 class="page-title">HBuilderX</h1>
+
+    <!-- 内容容器 -->
+    <div class="content-container">
+        <h2>插件与扩展</h2>
+        
+        <p>HBuilderX 支持丰富的插件扩展，可以根据开发需求安装各种实用插件，极大地提升开发效率和体验。</p >
+        
+        <h3>插件市场访问</h3>
+        <div class="code-block">
+            <pre># 打开插件市场
+1. 在 HBuilderX 中点击菜单栏 "工具" > "插件安装"
+2. 或者使用快捷键 Ctrl/Cmd + Shift + X
+3. 在弹出的插件市场窗口中浏览和搜索插件
+
+# 插件安装步骤
+1. 在插件市场中找到需要的插件
+2. 点击"安装"按钮
+3. 等待安装完成，可能需要重启 HBuilderX
+
+# 插件管理
+- 已安装：查看已安装的插件
+- 更新：检查并更新插件
+- 卸载：移除不需要的插件</pre>
+        </div>
+
+        <h3>推荐插件</h3>
+        <ul>
+            <li><strong>ESLint</strong>：代码检查工具，帮助规范代码风格</li>
+            <li><strong>Prettier</strong>：代码格式化工具，自动整理代码格式</li>
+            <li><strong>Git 插件</strong>：提供更强大的 Git 集成功能</li>
+            <li><strong>Vue 2/3 代码提示</strong>：增强 Vue 开发体验</li>
+            <li><strong>小程序开发工具</strong>：提供微信/支付宝等小程序开发支持</li>
+            <li><strong>Color Highlight</strong>：颜色值可视化显示</li>
+            <li><strong>Import Cost</strong>：显示导入包的大小</li>
+            <li><strong>Path Intellisense</strong>：文件路径自动补全</li>
+        </ul>
+
+        <h3>自定义快捷键</h3>
+        <div class="code-block">
+            <pre># 打开快捷键设置
+1. 点击菜单栏 "工具" > "自定义快捷键"
+2. 或者使用快捷键 Ctrl/Cmd + K, Ctrl/Cmd + S
+3. 在弹出的窗口中可以查看和修改快捷键
+
+# 常用快捷键自定义
+{
+  "key": "ctrl+shift+f",
+  "command": "editor.action.formatDocument",
+  "when": "editorTextFocus && !editorReadonly"
+},
+{
+  "key": "alt+down",
+  "command": "editor.action.moveLinesDownAction",
+  "when": "editorTextFocus && !editorReadonly"
+}</pre>
+        </div>
+
+        <h3>用户代码片段</h3>
+        <div class="code-block">
+            <pre># 创建自定义代码片段
+1. 点击菜单栏 "工具" > "代码片段" > "新建代码片段"
+2. 选择代码片段类型（如 Vue、JavaScript 等）
+3. 编辑代码片段内容
+
+# 代码片段示例 (Vue 组件)
+{
+  "Print to console": {
+    "prefix": "vue",
+    "body": [
+      "&lt;template&gt;",
+      "  &lt;div class=\"${1:component-name}\"&gt;",
+      "    $0",
+      "  &lt;/div&gt;",
+      "&lt;/template&gt;",
+      "",
+      "&lt;script&gt;",
+      "export default {",
+      "  name: '${1:component-name}',",
+      "  data() {",
+      "    return {",
+      "    };",
+      "  },",
+      "  methods: {",
+      "  }",
+      "};",
+      "&lt;/script&gt;",
+  

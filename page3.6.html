@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>渲染与输出</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #FFF8E1; /* 奶白色背景 */
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            padding: 30px;
+            min-height: 100vh;
+        }
+
+        /* 导航按钮容器 */
+       .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+
+        /* 自定义按钮样式 */
+       .nav-button {
+            background-color: #E8F5E8; /* 奶绿色 */
+            color: #FF6E40; /* 奶红色偏粉 */
+            border: none;
+            border-radius: 50px; /* 椭圆形 */
+            padding: 10px 20px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.06);
+        }
+
+       .nav-button:hover {
+            background-color: #C8E6C9;
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 12px rgba(0,0,0,0.08);
+        }
+
+        /* 页面标题 */
+       .page-title {
+            text-align: center;
+            color: #FF6E40;
+            font-size: 32px;
+            font-weight: bold;
+            margin: 20px 0 30px 0;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.05);
+        }
+
+        /* 内容容器 */
+       .content-container {
+            background-color: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.07);
+            margin-bottom: 30px;
+        }
+
+        /* 文本内容样式 */
+       .content-container h2 {
+            color: #FF6E40;
+            margin: 20px 0 15px 0;
+            font-size: 20px;
+        }
+
+       .content-container p {
+            line-height: 1.8;
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+       .content-container ul {
+            margin-left: 20px;
+            margin-bottom: 15px;
+            line-height: 1.8;
+        }
+
+        /* 代码块样式 */
+       .code-block {
+            background-color: #f8f8f8;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 15px 0;
+            overflow-x: auto;
+        }
+
+       .code-block pre {
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航按钮 -->
+    <div class="nav-buttons">
+        <button class="nav-button" onclick="window.location.href='page3.5.html'">← 上一页</button>
+		<button class="nav-button" onclick="window.location.href='page3.html'">返回</button>
+        <button class="nav-button" onclick="window.location.href='page3.7.html'">下一页 →</button>
+    </div>
+
+    <!-- 页面标题 -->
+    <h1 class="page-title">Blender</h1>
+
+    <!-- 内容容器 -->
+    <div class="content-container">
+        <h2>渲染与输出</h2>
+        
+        <p>渲染是将 3D 场景转换为 2D 图像或动画的过程。Blender 提供了多种渲染引擎和灵活的输出设置，可以根据需求选择合适的渲染方案。</p >
+        
+        <h3>Blender 渲染引擎</h3>
+        <div class="code-block">
+            <pre># 主要渲染引擎
+- Cycles：Blender 内置的无偏路径追踪渲染器，质量高但速度较慢
+- Eevee：Blender 内置的实时渲染器，速度快，适合预览和动画
+- Workbench：Blender 内置的技术预览渲染器，速度最快，适合建模时预览
+
+# 渲染引擎选择
+在右侧属性面板的"渲染属性"中选择渲染引擎
+不同引擎有不同的参数和设置选项</pre>
+        </div>
+
+        <h3>渲染设置详解</h3>
+        <ul>
+            <li><strong>采样 (Samples)</strong>：
+                <ul>
+                    <li>渲染采样：控制图像质量，数值越高质量越好，渲染时间越长</li>
+                    <li>视图采样：实时预览时的采样质量</li>
+                    <li>降噪：使用降噪器减少噪点，可节省采样时间</li>
+                </ul>
+            </li>
+            <li><strong>分辨率 (Resolution)</strong>：
+                <ul>
+                    <li>X/Y：图像的像素尺寸</li>
+                    <li>百分比：按比例缩放分辨率，用于快速预览</li>
+                    <li>像素宽高比：控制图像的宽高比例</li>
+                </ul>
+            </li>
+            <li><strong>输出格式 (Output)</strong>：
+                <ul>
+                    <li>文件格式：PNG, JPEG, EXR, TIFF 等</li>
+                    <li>颜色深度：8 位、16 位或 32 位</li>
+                    <li>压缩：图像压缩选项</li>
+                </ul>
+            </li>
+        </ul>
+
+        <h3>动画渲染设置</h3>
+        <div class="code-block">
+            <pre># 动画渲染设置
+1. 在"输出属性"中设置"帧范围"
+   - 起始帧：动画的开始帧
+   - 结束帧：动画的结束帧
+   - 步长：渲染间隔（1 为每帧都渲染）
+
+2. 设置输出格式
+   - 图像序列：PNG, JPEG 等，适合后期合成
+   - 视频格式：直接输出 MP4, AVI 等
+   - 建议：先渲染为图像序列，再用视频编辑软件合成
+
+3. 设置帧率
+   - 通常设置为 24 或 30 FPS
+   - 确保与动画设置一致
+
+# 批量渲染快捷键
+F12：渲染当前帧
+Ctrl + F12：渲染动画序列</pre>
+        </div>
+
+        <h3>实用渲染技巧</h3>
+        <div class="code-block">
+            <pre># 提高渲染效率
+1. 使用 Eevee 进行快速预览和动画渲染
+2. 使用 Cycles 进行最终高质量渲染
+3. 合理设置采样值，使用降噪器
+4. 使用渲染区域功能 (Shift + B) 只渲染局部区域
+5. 使用代理对象简化复杂模型
+6. 开启 GPU 渲染加速
+
+# 常见问题解决
+- 渲染过慢：降低采样值，使用 GPU 渲染，简化场景
+- 图像有噪点：增加采样值，使用降噪器
+- 渲染结果空白：检查相机是否能看到物体，检查图层设置
+- 材质显示异常：检查材质节点连接是否正确</pre>
+        </div>
+
+        <h3>后期处理</h3>
+        <ul>
+            <li><strong>合成器 (Compositor)</strong>：添加后期效果，如色调调整、模糊、景深等</li>
+            <li><strong>图像编辑

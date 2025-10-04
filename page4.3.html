@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>红石电路</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #FFF8E1; /* 奶白色背景 */
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            padding: 30px;
+            min-height: 100vh;
+        }
+
+        /* 导航按钮容器 */
+       .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+
+        /* 自定义按钮样式 */
+       .nav-button {
+            background-color: #E8F5E8; /* 奶绿色 */
+            color: #FF6E40; /* 奶红色偏粉 */
+            border: none;
+            border-radius: 50px; /* 椭圆形 */
+            padding: 10px 20px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.06);
+        }
+
+       .nav-button:hover {
+            background-color: #C8E6C9;
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 12px rgba(0,0,0,0.08);
+        }
+
+        /* 页面标题 */
+       .page-title {
+            text-align: center;
+            color: #FF6E40;
+            font-size: 32px;
+            font-weight: bold;
+            margin: 20px 0 30px 0;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.05);
+        }
+
+        /* 内容容器 */
+       .content-container {
+            background-color: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.07);
+            margin-bottom: 30px;
+        }
+
+        /* 文本内容样式 */
+       .content-container h2 {
+            color: #FF6E40;
+            margin: 20px 0 15px 0;
+            font-size: 20px;
+        }
+
+       .content-container p {
+            line-height: 1.8;
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+       .content-container ul {
+            margin-left: 20px;
+            margin-bottom: 15px;
+            line-height: 1.8;
+        }
+
+        /* 代码块样式 */
+       .code-block {
+            background-color: #f8f8f8;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 15px 0;
+            overflow-x: auto;
+        }
+
+       .code-block pre {
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航按钮 -->
+    <div class="nav-buttons">
+        <button class="nav-button" onclick="window.location.href='page4.2.html'">← 上一页</button>
+		<button class="nav-button" onclick="window.location.href='page4.html'">返回</button>
+        <button class="nav-button" onclick="window.location.href='page4.4.html'">下一页 →</button>
+    </div>
+
+    <!-- 页面标题 -->
+    <h1 class="page-title">Minecraft</h1>
+
+    <!-- 内容容器 -->
+    <div class="content-container">
+        <h2>红石电路</h2>
+        
+        <p>红石是 Minecraft 中的"电子元件"，可以用来制作各种机械装置和自动化系统。掌握红石电路基础，你可以创造出从简单开关到复杂计算机的各种装置。</p >
+        
+        <h3>红石基础元件</h3>
+        <div class="code-block">
+            <pre># 电源元件
+- 红石火把：提供持续红石信号
+- 拉杆：可手动开关的电源
+- 按钮：短暂按下的电源（木质按钮持续1秒，石质按钮持续1.5秒）
+- 压力板：踩踏激活的电源（木质可被玩家和生物激活，石质仅玩家激活）
+- 阳光传感器：白天提供信号，夜晚关闭
+- 红石块：永久提供红石信号
+
+# 传输元件
+- 红石粉：传递红石信号，最大距离15格
+- 红石中继器：放大信号，可调整延迟（1-4 ticks）
+- 红石比较器：比较信号强度，可用于检测容器内物品
+
+# 执行元件
+- 红石灯：接收信号后发光
+- 活塞：接收信号后推出，可推动方块
+- 粘性活塞：推出后可拉回方块
+- 门：接收信号后开关
+- 活板门：接收信号后开关
+- 陷阱门：接收信号后开关
+- TNT：接收信号后爆炸
+- 发射器：接收信号后发射物品
+- 投掷器：接收信号后投掷物品</pre>
+        </div>
+
+        <h3>基本电路逻辑</h3>
+        <ul>
+            <li><strong>信号强度</strong>：
+                <ul>
+                    <li>红石信号强度范围：0-15</li>
+                    <li>每传递一格，信号强度减1</li>
+                    <li>信号强度为0时无法激活元件</li>
+                    <li>中继器可将信号强度恢复到15</li>
+                </ul>
+            </li>
+            <li><strong>基本门电路</strong>：
+                <ul>
+                    <li>或门：多个电源并联，任一激活即可</li>
+                    <li>与门：多个电源串联，全部激活才工作</li>
+                    <li>非门：使用红石火把实现信号反转</li>
+                    <li>异或门：两个输入不同时输出信号</li>
+                </ul>
+            </li>
+            <li><strong>脉冲电路</strong>：
+                <ul>
+                    <li>单脉冲发生器：按下按钮产生一个短脉冲</li>
+                    <li>脉冲延长器：延长信号持续时间</li>
+                    <li>脉冲检测器：检测短脉冲信号</li>
+                </ul>
+            </li>
+        </ul>
+
+        <h3>实用红石装置</h3>
+        <div class="code-block">
+            <pre># 自动门
+1. 在门两侧各放置一个压力板
+2. 压力板通过红石粉连接到门
+3. 玩家走过压力板时门自动打开
+4. 离开后压力板复位，门自动关闭
+
+# 自动农场
+1. 使用水流或活塞收集成熟作物
+2. 使用观察者检测作物成熟
+3. 观察者发出信号激活收集装置
+4. 作物被收集到漏斗和箱子中
+
+# 自动熔炉
+1. 漏斗将燃料和物品送入熔炉
+2. 比较器检测熔炉是否工作
+3. 完成后自动推出成品到箱子
+4. 可实现全自动烧制
+
+# 红石电梯
+1. 使用活塞或水电梯原理
+2. 按钮控制上升和下降
+3. 可多层停靠
+4. 速度快且节省空间</pre>
+        </div>
+
+        <h3>进阶红石技巧</h3>
+        <div class="code-block">
+            <pre># 红石音乐
+- 使用音符盒制作简单音乐
+- 不同方块上的音符盒发出不同音调
+- 可制作自动演奏的音乐盒
+- 使用红石中继器控制节奏
+
+# 红石计算机
+- 使用逻辑门构建加法器
+- 制作简单的计数器
+- 构建存储器（RS锁存器）
+- 可实现简单的计算功能
+
+# 红石陷阱
+- 压力板激活的TNT陷阱
+- 绊线钩触发的箭发射器
+- 隐形压力板陷阱
+
+       <p>红石是 Minecraft 中的"电子元件"，可以用来制作各种机械装置和自动化系统。掌握红石电路基础，你可以创造出从简单开关到复杂计算机的各种装置。</p >
+        
+        <h3>1. 基础红石元件制作</h3>
+        
+        <h4>红石火把与拉杆</h4>
+        <div class="crafting-steps">
+            <div class="step">
+                <div class="step-number">1</div>
+                <div class="step-content">
+                    <strong>获取红石</strong>
+                    <p>在地下16层以下挖掘红石矿石，需要铁镐或更高级的镐</p >
+                </div>
+            </div>
+            <div class="step">
+                <div class="step-number">2</div>
+                <div class="step-content">
+                    <strong>制作红石火把</strong>
+                    <p>在工作台中，1个红石粉 + 1根木棍 = 1个红石火把</p >
+                </div>
+            </div>
+            <div class="step">
+                <div class="step-number"></div>
+                <div class="step-content"></div>

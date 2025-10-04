@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>界面布局与基础操作</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #FFF8E1; /* 奶白色背景 */
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            padding: 30px;
+            min-height: 100vh;
+        }
+
+        /* 导航按钮容器 */
+       .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+
+        /* 自定义按钮样式 */
+       .nav-button {
+            background-color: #E8F5E8; /* 奶绿色 */
+            color: #FF6E40; /* 奶红色偏粉 */
+            border: none;
+            border-radius: 50px; /* 椭圆形 */
+            padding: 10px 20px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.06);
+        }
+
+       .nav-button:hover {
+            background-color: #C8E6C9;
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 12px rgba(0,0,0,0.08);
+        }
+
+        /* 页面标题 */
+       .page-title {
+            text-align: center;
+            color: #FF6E40;
+            font-size: 32px;
+            font-weight: bold;
+            margin: 20px 0 30px 0;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.05);
+        }
+
+        /* 内容容器 */
+       .content-container {
+            background-color: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.07);
+            margin-bottom: 30px;
+        }
+
+        /* 文本内容样式 */
+       .content-container h2 {
+            color: #FF6E40;
+            margin: 20px 0 15px 0;
+            font-size: 20px;
+        }
+
+       .content-container p {
+            line-height: 1.8;
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+       .content-container ul {
+            margin-left: 20px;
+            margin-bottom: 15px;
+            line-height: 1.8;
+        }
+
+        /* 代码块样式 */
+       .code-block {
+            background-color: #f8f8f8;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 15px 0;
+            overflow-x: auto;
+        }
+
+       .code-block pre {
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航按钮 -->
+    <div class="nav-buttons">
+        <button class="nav-button" onclick="window.location.href='page2.1.html'">← 上一页</button>
+		<button class="nav-button" onclick="window.location.href='page2.html'">返回</button>
+        <button class="nav-button" onclick="window.location.href='page2.3.html'">下一页 →</button>
+    </div>
+
+    <!-- 页面标题 -->
+    <h1 class="page-title">HBuilderX</h1>
+
+    <!-- 内容容器 -->
+    <div class="content-container">
+        <h2>界面布局与基础操作</h2>
+        
+        <p>HBuilderX 的界面采用了现代化的设计，布局清晰且高度可定制。熟悉界面布局和基础操作是提高开发效率的关键。</p >
+        
+        <h3>主要界面组成</h3>
+        <ul>
+            <li><strong>菜单栏</strong>：包含所有核心功能，如文件、编辑、视图、运行等</li>
+            <li><strong>工具栏</strong>：常用功能的快捷按钮，如保存、运行、格式化等</li>
+            <li><strong>项目管理器</strong>：左侧面板，显示当前项目的文件结构</li>
+            <li><strong>编辑区域</strong>：中央区域，用于编写代码</li>
+            <li><strong>辅助面板</strong>：右侧和底部的面板，包含控制台、大纲、问题等</li>
+        </ul>
+
+        <h3>自定义工作区</h3>
+        <div class="code-block">
+            <pre># 调整面板布局
+1. 拖拽面板标题可以改变面板位置
+2. 双击面板标题可以最大化/还原面板
+3. 在"视图"菜单中可以显示/隐藏各种面板
+
+# 创建自定义布局
+1. 调整好满意的布局后
+2. 点击"视图" > "布局" > "保存当前布局"
+3. 输入布局名称，方便以后快速切换</pre>
+        </div>
+
+        <h3>基础文件操作</h3>
+        <div class="code-block">
+            <pre># 创建新文件
+1. 在项目管理器中右键点击文件夹
+2. 选择"新建" > 选择文件类型（如HTML、CSS、JS等）
+3. 输入文件名并回车
+
+# 文件操作快捷键
+Ctrl/Cmd + N      新建文件
+Ctrl/Cmd + O      打开文件
+Ctrl/Cmd + S      保存文件
+Ctrl/Cmd + Shift + S 另存为
+Ctrl/Cmd + W      关闭当前文件</pre>
+        </div>
+
+        <h3>视图操作</h3>
+        <ul>
+            <li><strong>切换视图</strong>：使用快捷键 Ctrl/Cmd + 1/2/3/4 切换不同视图</li>
+            <li><strong>分屏编辑</strong>：右键点击标签页 > "垂直分屏"或"水平分屏"</li>
+            <li><strong>缩放编辑器</strong>：Ctrl/Cmd + +/- 缩放编辑区域字体大小</li>
+            <li><strong>全屏模式</strong>：F11 切换全屏编辑模式</li>
+        </ul>
+    </div>
+
+</body>
+</html>

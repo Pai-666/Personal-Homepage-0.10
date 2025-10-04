@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>项目管理与版本控制</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #FFF8E1; /* 奶白色背景 */
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            padding: 30px;
+            min-height: 100vh;
+        }
+
+        /* 导航按钮容器 */
+       .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+
+        /* 自定义按钮样式 */
+       .nav-button {
+            background-color: #E8F5E8; /* 奶绿色 */
+            color: #FF6E40; /* 奶红色偏粉 */
+            border: none;
+            border-radius: 50px; /* 椭圆形 */
+            padding: 10px 20px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.06);
+        }
+
+       .nav-button:hover {
+            background-color: #C8E6C9;
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 12px rgba(0,0,0,0.08);
+        }
+
+        /* 页面标题 */
+       .page-title {
+            text-align: center;
+            color: #FF6E40;
+            font-size: 32px;
+            font-weight: bold;
+            margin: 20px 0 30px 0;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.05);
+        }
+
+        /* 内容容器 */
+       .content-container {
+            background-color: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.07);
+            margin-bottom: 30px;
+        }
+
+        /* 文本内容样式 */
+       .content-container h2 {
+            color: #FF6E40;
+            margin: 20px 0 15px 0;
+            font-size: 20px;
+        }
+
+       .content-container p {
+            line-height: 1.8;
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+       .content-container ul {
+            margin-left: 20px;
+            margin-bottom: 15px;
+            line-height: 1.8;
+        }
+
+        /* 代码块样式 */
+       .code-block {
+            background-color: #f8f8f8;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 15px 0;
+            overflow-x: auto;
+        }
+
+       .code-block pre {
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航按钮 -->
+    <div class="nav-buttons">
+        <button class="nav-button" onclick="window.location.href='page2.3.html'">← 上一页</button>
+		<button class="nav-button" onclick="window.location.href='page2.html'">返回</button>
+        <button class="nav-button" onclick="window.location.href='page2.5.html'">下一页 →</button>
+    </div>
+
+    <!-- 页面标题 -->
+    <h1 class="page-title">HBuilderX</h1>
+
+    <!-- 内容容器 -->
+    <div class="content-container">
+        <h2>项目管理与版本控制</h2>
+        
+        <p>HBuilderX 提供了强大的项目管理功能和 Git 版本控制集成，帮助开发者更高效地管理代码和协作开发。</p >
+        
+        <h3>创建和管理项目</h3>
+        <div class="code-block">
+            <pre># 创建新项目
+1. 点击菜单栏 "文件" > "新建" > "项目"
+2. 选择项目模板（如普通项目、uni-app项目等）
+3. 填写项目名称和保存路径
+4. 点击"创建"按钮
+
+# 项目管理操作
+- 导入项目："文件" > "导入" > "从本地导入项目"
+- 关闭项目：在项目管理器中右键点击项目 > "关闭项目"
+- 删除项目：在项目管理器中右键点击项目 > "删除项目"
+- 项目配置：修改项目的配置文件和设置</pre>
+        </div>
+
+        <h3>Git 集成基础</h3>
+        <ul>
+            <li><strong>初始化 Git 仓库</strong>：在项目管理器中右键点击项目 > "初始化 Git 仓库"</li>
+            <li><strong>Git 面板</strong>：点击右侧边栏的 "Git" 图标打开 Git 面板</li>
+            <li><strong>常用 Git 操作</strong>：
+                <ul>
+                    <li>拉取 (Pull)：从远程仓库拉取最新代码</li>
+                    <li>推送 (Push)：将本地代码推送到远程仓库</li>
+                    <li>提交 (Commit)：将更改提交到本地仓库</li>
+                    <li>分支 (Branch)：创建、切换和管理分支</li>
+                    <li>合并 (Merge)：合并分支代码</li>
+                </ul>
+            </li>
+        </ul>
+
+        <h3>Git 常用命令</h3>
+        <div class="code-block">
+            <pre># 基础操作
+git init              # 初始化 Git 仓库
+git add.             # 添加所有文件到暂存区
+git commit -m "message" # 提交暂存区文件到本地仓库
+git status            # 查看仓库状态
+git log               # 查看提交历史
+
+# 远程仓库操作
+git remote add origin <url> # 添加远程仓库
+git pull origin main       # 拉取远程仓库代码
+git push origin main       # 推送代码到远程仓库
+git clone <url>            # 克隆远程仓库
+
+# 分支操作
+git branch                # 查看所有分支
+git branch <branch-name>   # 创建新分支
+git checkout <branch-name> # 切换分支
+git merge <branch-name>    # 合并分支</pre>
+        </div>
+
+        <h3>团队协作流程</h3>
+        <div class="code-block">
+            <pre># 标准 Git 工作流程
+1. 从主分支 (main) 创建功能分支 (feature-branch)
+   git checkout -b feature-new-feature
+
+2. 在功能分支上开发和提交代码
+   git add.
+   git commit -m "add new feature"
+
+3. 开发完成后，推送到远程仓库
+   git push origin feature-new-feature
+
+4. 在 Git 平台上创建 Pull Request/Merge Request
+5. 代码审查通过后，合并到主分支
+6. 删除功能分支
+   git branch -d feature-new-feature
+
+# 冲突解决
+1. 当合并代码出现冲突时，Git 会标记冲突文件
+2. 打开冲突文件，查找 <<<<<<< HEAD 和 >>>>>>> 标记
+3. 编辑文件，保

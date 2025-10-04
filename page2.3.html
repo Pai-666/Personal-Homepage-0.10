@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>高效编码技巧</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #FFF8E1; /* 奶白色背景 */
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            padding: 30px;
+            min-height: 100vh;
+        }
+
+        /* 导航按钮容器 */
+       .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+
+        /* 自定义按钮样式 */
+       .nav-button {
+            background-color: #E8F5E8; /* 奶绿色 */
+            color: #FF6E40; /* 奶红色偏粉 */
+            border: none;
+            border-radius: 50px; /* 椭圆形 */
+            padding: 10px 20px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.06);
+        }
+
+       .nav-button:hover {
+            background-color: #C8E6C9;
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 12px rgba(0,0,0,0.08);
+        }
+
+        /* 页面标题 */
+       .page-title {
+            text-align: center;
+            color: #FF6E40;
+            font-size: 32px;
+            font-weight: bold;
+            margin: 20px 0 30px 0;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.05);
+        }
+
+        /* 内容容器 */
+       .content-container {
+            background-color: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.07);
+            margin-bottom: 30px;
+        }
+
+        /* 文本内容样式 */
+       .content-container h2 {
+            color: #FF6E40;
+            margin: 20px 0 15px 0;
+            font-size: 20px;
+        }
+
+       .content-container p {
+            line-height: 1.8;
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+       .content-container ul {
+            margin-left: 20px;
+            margin-bottom: 15px;
+            line-height: 1.8;
+        }
+
+        /* 代码块样式 */
+       .code-block {
+            background-color: #f8f8f8;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 15px 0;
+            overflow-x: auto;
+        }
+
+       .code-block pre {
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航按钮 -->
+    <div class="nav-buttons">
+        <button class="nav-button" onclick="window.location.href='page2.2.html'">← 上一页</button>
+		<button class="nav-button" onclick="window.location.href='page2.html'">返回</button>
+        <button class="nav-button" onclick="window.location.href='page2.4.html'">下一页 →</button>
+    </div>
+
+    <!-- 页面标题 -->
+    <h1 class="page-title">HBuilderX</h1>
+
+    <!-- 内容容器 -->
+    <div class="content-container">
+        <h2>高效编码技巧</h2>
+        
+        <p>HBuilderX 提供了丰富的快捷键和编码辅助功能，可以大幅提升开发效率。掌握这些技巧能让你的编码体验更加流畅。</p >
+        
+        <h3>常用快捷键</h3>
+        <div class="code-block">
+            <pre># 编辑操作
+Ctrl/Cmd + D         复制当前行
+Ctrl/Cmd + L         选择当前行
+Ctrl/Cmd + X         剪切当前行
+Ctrl/Cmd + Shift + K 删除当前行
+Ctrl/Cmd + /         注释/取消注释
+Alt + ↑/↓            上下移动当前行
+Ctrl/Cmd + Alt + ↑/↓ 复制当前行到上/下
+
+# 搜索与替换
+Ctrl/Cmd + F         查找
+Ctrl/Cmd + H         替换
+Ctrl/Cmd + Shift + F 全局查找
+
+# 文件操作
+Ctrl/Cmd + N         新建文件
+Ctrl/Cmd + O         打开文件
+Ctrl/Cmd + S         保存文件
+Ctrl/Cmd + Shift + S 另存为</pre>
+        </div>
+
+        <h3>代码提示与补全</h3>
+        <ul>
+            <li><strong>智能提示</strong>：输入代码时自动提示属性、方法、变量等</li>
+            <li><strong>标签补全</strong>：输入标签名后按 Tab 键自动补全闭合标签</li>
+            <li><strong>代码片段</strong>：输入特定缩写后按 Tab 键快速生成代码块</li>
+            <li><strong> Emmet 语法</strong>：支持 Emmet 快速编写 HTML 和 CSS</li>
+        </ul>
+
+        <h3>Emmet 语法示例</h3>
+        <div class="code-block">
+            <pre># 生成 HTML 结构
+div.container>div.row>div.col-md-6  # 生成嵌套的 div 结构
+ul>li*5>a                           # 生成包含 5 个列表项的无序列表
+table>tr*3>td*4                     # 生成 3 行 4 列的表格
+
+# 生成 CSS 样式
+m10p                                # margin: 10%;
+p20px                               # padding: 20px;
+w100p                               # width: 100%;
+h50vh                               # height: 50vh;</pre>
+        </div>
+
+        <h3>格式化与重构</h3>
+        <div class="code-block">
+            <pre># 代码格式化
+Ctrl/Cmd + Shift + F  格式化整个文件
+Alt + Shift + F       格式化选中内容
+
+# 代码重构
+F2                    重命名变量、函数等
+Ctrl/Cmd + Shift + R  重构代码（提取函数、变量等）
+
+# 其他实用功能
+Ctrl/Cmd + P          快速打开文件
+Ctrl/Cmd + Shift + P  打开命令面板
+Alt + Click           多光标编辑
+Ctrl/Cmd + Alt + L    格式化代码</pre>
+        </div>
+    </div>
+
+</body>
+</html>
